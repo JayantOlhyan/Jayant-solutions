@@ -16,7 +16,6 @@ const facts = [
   "B.Tech in Computer Science, Maharaja Surajmal Institute of Technology (MSIT), New Delhi",
   "Online BSc (Hons) in Data Science and AI, IIT Guwahati",
   "Lead, MSIT Web Development Society",
-  "Winner, Elite Hack 1.0 (FarmIQ)",
   "Presented Healthkinator at the MRIIRS International AI Conference, 2026",
   "Founder of Teacher Sathi, an AI platform for teachers",
 ];

@@ -22,6 +22,11 @@ export interface CaseStudy {
   duration?: string;
   liveWebsite?: string;
   githubLink?: string;
+  /**
+   * Date the project went live (YYYY-MM-DD). The newest dated, live projects are shown
+   * automatically in the homepage "Latest work" cards, so set this on every new project.
+   */
+  addedOn?: string;
 }
 
 export interface ServiceDetail {
@@ -329,6 +334,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "thirtyminute",
+    addedOn: "2026-11-23",
     title: "30 Minute — Learn It, Then Pitch It",
     client: "Own Product",
     industry: "Education Technology",
@@ -345,6 +351,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "jayantdiaries",
+    addedOn: "2026-11-23",
     title: "The Jayant Diaries — Travel Archive",
     client: "Own Project",
     industry: "Personal Media",
@@ -361,6 +368,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "wdsbughunt",
+    addedOn: "2026-11-23",
     title: "WDS Bug Hunt — Student QA Platform",
     client: "Web Development Society, MSIT",
     industry: "Education",
@@ -377,6 +385,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "feeshisab",
+    addedOn: "2026-11-23",
     title: "Fees Hisab — Tuition Fee Manager",
     client: "Own Product",
     industry: "Education",
@@ -393,6 +402,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "truthlens",
+    addedOn: "2026-11-23",
     title: "TruthLens — AI Fact-Checking",
     client: "Own Product",
     industry: "Media & Trust",
@@ -425,6 +435,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "feminyacademy",
+    addedOn: "2026-11-25",
     title: "Feminy Academy — Online Beauty Courses",
     client: "Beauty educator (client)",
     industry: "Education",
@@ -440,6 +451,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "jatbhawan",
+    addedOn: "2026-11-25",
     title: "Jat Bhawan Najafgarh — Community Hall Website",
     client: "Community organisation (client)",
     industry: "Community & Non-profit",
@@ -455,6 +467,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "himaniclinic",
+    addedOn: "2026-11-25",
     title: "Dr. Himani Kundoo — Gynaecology Clinic Website",
     client: "Doctor's clinic (client)",
     industry: "Healthcare",
@@ -470,6 +483,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "arhamestate",
+    addedOn: "2026-11-25",
     title: "Arham Estate — Luxury Real Estate Website",
     client: "Real estate firm (client)",
     industry: "Real Estate",
@@ -485,6 +499,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "gatesathi",
+    addedOn: "2026-11-25",
     title: "GateSathi — Digital Visitor Register for Schools",
     client: "Own product",
     industry: "Education",
@@ -500,6 +515,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "threattrace",
+    addedOn: "2026-11-25",
     title: "ThreatTrace AI — Email Threat Forensics",
     client: "Own product",
     industry: "Cybersecurity",
@@ -515,6 +531,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "foodbridge",
+    addedOn: "2026-11-25",
     title: "FoodBridge — Surplus Food to NGOs",
     client: "Own product",
     industry: "Social Impact",
@@ -563,7 +580,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "farmiq",
     title: "FarmIQ — AI Crop Insights Platform",
-    client: "Hackathon Winner · Elite Hack 1.0",
+    client: "Own product",
     industry: "Agriculture Technology",
     problem: "Farmers need data-driven, precise insights regarding soil and environments to maximize crop productivity.",
     beforeState: "Farmers relied on manual weather guesses and static templates, leading to crop loss during unexpected dry spells.",

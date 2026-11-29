@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
 import FounderDoodleFooter from "./FounderDoodleFooter";
 
@@ -15,6 +15,9 @@ export type FooterLink = { name: string; href: string };
  */
 export function SiteFooter({ services = [], industries = [] }: { services?: FooterLink[]; industries?: FooterLink[] }) {
   const pathname = usePathname();
+  // The sitemap is open only on the page where it was opened, so it closes again on navigation.
+  const [openOn, setOpenOn] = React.useState<string | null>(null);
+  const open = openOn !== null && openOn === pathname;
 
   // Exclude /proposal, /proposal/* and /admin/* (including /admin/sales)
   if (
@@ -54,6 +57,17 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
     { title: "Services", links: [{ name: "All services", href: "/services" }, ...services] },
     { title: "Industries", links: [{ name: "All industries", href: "/industries" }, ...industries] },
     { title: "Company", links: company },
+  ];
+
+  // The handful of pages most visitors want; everything else is one click away under "View all pages".
+  const quickLinks: FooterLink[] = [
+    { name: "Services", href: "/services" },
+    { name: "Work", href: isHomePage ? "#work" : "/portfolio" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Process", href: "/process" },
+    { name: "About", href: "/about" },
+    { name: "FAQ", href: "/faq" },
+    { name: "Contact", href: "/contact" },
   ];
 
   const legalLinks: FooterLink[] = [
@@ -104,7 +118,7 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
            */}
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="flex flex-col gap-6 sm:gap-8 lg:col-span-7">
-              <p className={label}>Still scrolling?</p>
+              <span className={`block ${label}`}>Still scrolling?</span>
               <h2
                 className="display-soft text-balance text-[#161310]"
                 style={{ fontSize: "clamp(34px, 1.75rem + 3.6vw, 84px)", lineHeight: 0.98, fontWeight: 700, letterSpacing: "-0.04em" }}
@@ -151,38 +165,31 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
           </div>
 
           {/*
-           * Link columns.
-           *  phone  (<640):   Services | Industries, then Company as a 2-col list, then Elsewhere as a wrapping row
-           *  tablet (640+):   Services | Industries | Company, Elsewhere as a row underneath
-           *  desktop (1024+): four equal columns
+           * Quick links + socials stay visible. The full sitemap sits behind "View all pages":
+           * it is still in the HTML (crawlable), but collapsed and inert until opened.
            */}
-          <nav
-            aria-label="Footer"
-            className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-[#161310]/20 pt-12 sm:grid-cols-3 sm:gap-x-8 md:mt-20 lg:grid-cols-4 lg:gap-y-12"
-          >
-            {groups.map((g) => {
-              const isCompany = g.title === "Company";
-              return (
-                <div key={g.title} className={`flex min-w-0 flex-col gap-4 ${isCompany ? "col-span-2 sm:col-span-1" : ""}`}>
-                  <p className={label}>{g.title}</p>
-                  <ul className={`grid gap-y-2.5 ${isCompany ? "grid-cols-2 gap-x-6 sm:grid-cols-1" : ""}`}>
-                    {g.links.map((item) => (
-                      <li key={item.href}>
-                        <Link href={item.href} className={link}>
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-            <div className="col-span-2 flex flex-col gap-4 sm:col-span-3 lg:col-span-1">
-              <p className={label}>Elsewhere</p>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2.5 lg:flex-col lg:gap-x-0">
+          <div className="mt-14 flex flex-col gap-6 border-t border-[#161310]/20 pt-8 md:mt-20 xl:flex-row xl:items-center xl:justify-between">
+            <nav aria-label="Footer quick links">
+              <ul className="flex flex-wrap gap-x-6 gap-y-3">
+                {quickLinks.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.href} className={link}>
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <ul className="flex flex-wrap gap-2" aria-label="Elsewhere">
                 {CONTACT_INFO.socials.map((s) => (
                   <li key={s.name}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-1 whitespace-nowrap`}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[#161310]/30 px-3.5 text-[14px] font-medium transition-colors hover:border-[#161310] hover:bg-[#161310] hover:text-[#F7F1EA]"
+                    >
                       {s.name}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>
@@ -190,9 +197,57 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
                 ))}
               </ul>
             </div>
-          </nav>
+          </div>
+
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="footer-sitemap"
+            onClick={() => setOpenOn(open ? null : pathname)}
+            className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-full bg-[#161310] py-1.5 pl-5 pr-1.5 text-[15px] font-medium text-[#F7F1EA] transition-transform hover:-translate-y-0.5"
+          >
+            {open ? "Hide all pages" : "View all pages"}
+            <span className="grid size-9 place-items-center rounded-full bg-[#F7F1EA] text-[#161310]" aria-hidden="true">
+              <ChevronDown className={`size-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+            </span>
+          </button>
+
+          {/*
+           * Full sitemap.
+           *  phone  (<640):   Services | Industries, then Company as a 2-col list
+           *  tablet (640+) and up: three columns
+           */}
+          <div
+            id="footer-sitemap"
+            inert={!open}
+            className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${
+              open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <nav aria-label="Footer sitemap" className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 sm:grid-cols-3 sm:gap-x-8">
+                {groups.map((g) => {
+                  const isCompany = g.title === "Company";
+                  return (
+                    <div key={g.title} className={`flex min-w-0 flex-col gap-4 ${isCompany ? "col-span-2 sm:col-span-1" : ""}`}>
+                      <span className={`block ${label}`}>{g.title}</span>
+                      <ul className={`grid gap-y-2.5 ${isCompany ? "grid-cols-2 gap-x-6" : ""}`}>
+                        {g.links.map((item) => (
+                          <li key={item.href}>
+                            <Link href={item.href} className={`${link} text-[15px]`}>
+                              {item.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
           {/* Studio facts */}
-          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#161310]/20 pt-8 text-[15px] sm:grid-cols-3 md:mt-20">
+          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#161310]/20 pt-8 text-[15px] sm:grid-cols-3 md:mt-16">
             <p className="col-span-2 sm:col-span-1">
               Founder-led studio.
               <br />
