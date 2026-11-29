@@ -97,21 +97,26 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
 
       {/* `studio` provides the shared button / link primitives; background stays flame */}
       <div className="studio !bg-transparent [&_:focus-visible]:!outline-[#161310]">
-        <div className="container-x pt-20 md:pt-28">
-          <div className="grid gap-14 lg:grid-cols-12">
-            {/* Closing line + primary actions */}
-            <div className="flex flex-col gap-8 lg:col-span-5">
+        <div className="container-x pt-16 sm:pt-20 md:pt-28">
+          {/*
+           * Closing line + actions. Stacks on phones; heading left / actions right from lg up.
+           * The link columns always get the full container width below, so they never squeeze.
+           */}
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="flex flex-col gap-6 sm:gap-8 lg:col-span-7">
               <p className={label}>Still scrolling?</p>
               <h2
-                className="display-soft text-[#161310]"
-                style={{ fontSize: "clamp(44px, 5.2vw, 80px)", lineHeight: 0.98, fontWeight: 700, letterSpacing: "-0.04em" }}
+                className="display-soft text-balance text-[#161310]"
+                style={{ fontSize: "clamp(34px, 1.75rem + 3.6vw, 84px)", lineHeight: 0.98, fontWeight: 700, letterSpacing: "-0.04em" }}
               >
                 Seen enough.
                 <br />
                 Let&apos;s build yours.
               </h2>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href={CONTACT_INFO.bookingPath} className="btn-ink">
+            </div>
+            <div className="flex flex-col gap-8 lg:col-span-5 lg:items-end lg:text-right">
+              <div className="flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap min-[400px]:items-center lg:justify-end">
+                <Link href={CONTACT_INFO.bookingPath} className="btn-ink justify-between min-[400px]:justify-start">
                   Book a 15-min call
                   <span className="dot !bg-[#F7F1EA]" aria-hidden="true">
                     <ArrowUpRight className="size-5" />
@@ -119,16 +124,16 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[52px] items-center rounded-full border border-[#161310] px-6 font-medium transition-colors hover:bg-[#161310] hover:text-[#F7F1EA]"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#161310] px-6 font-medium transition-colors hover:bg-[#161310] hover:text-[#F7F1EA]"
                 >
                   Send a brief
                 </Link>
               </div>
-              <dl className="grid gap-5">
-                <div>
+              <dl className="grid gap-5 sm:grid-cols-2 sm:gap-8 lg:flex lg:flex-col lg:gap-5">
+                <div className="min-w-0">
                   <dt className={label}>Email us</dt>
                   <dd className="mt-1.5">
-                    <a href={`mailto:${CONTACT_INFO.email}`} className={`${link} break-all`}>
+                    <a href={`mailto:${CONTACT_INFO.email}`} className={`${link} break-words [overflow-wrap:anywhere]`}>
                       {CONTACT_INFO.email}
                     </a>
                   </dd>
@@ -136,20 +141,31 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
                 <div>
                   <dt className={label}>WhatsApp</dt>
                   <dd className="mt-1.5">
-                    <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className={link}>
+                    <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className={`${link} whitespace-nowrap`}>
                       {CONTACT_INFO.whatsappNumber}
                     </a>
                   </dd>
                 </div>
               </dl>
             </div>
+          </div>
 
-            {/* Link columns */}
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4 lg:col-span-7">
-              {groups.map((g) => (
-                <div key={g.title} className={`flex flex-col gap-4 ${g.title === "Company" ? "col-span-2 sm:col-span-1" : ""}`}>
+          {/*
+           * Link columns.
+           *  phone  (<640):   Services | Industries, then Company as a 2-col list, then Elsewhere as a wrapping row
+           *  tablet (640+):   Services | Industries | Company, Elsewhere as a row underneath
+           *  desktop (1024+): four equal columns
+           */}
+          <nav
+            aria-label="Footer"
+            className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-[#161310]/20 pt-12 sm:grid-cols-3 sm:gap-x-8 md:mt-20 lg:grid-cols-4 lg:gap-y-12"
+          >
+            {groups.map((g) => {
+              const isCompany = g.title === "Company";
+              return (
+                <div key={g.title} className={`flex min-w-0 flex-col gap-4 ${isCompany ? "col-span-2 sm:col-span-1" : ""}`}>
                   <p className={label}>{g.title}</p>
-                  <ul className="flex flex-col gap-2.5">
+                  <ul className={`grid gap-y-2.5 ${isCompany ? "grid-cols-2 gap-x-6 sm:grid-cols-1" : ""}`}>
                     {g.links.map((item) => (
                       <li key={item.href}>
                         <Link href={item.href} className={link}>
@@ -159,26 +175,25 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
                     ))}
                   </ul>
                 </div>
-              ))}
-              <div className="flex flex-col gap-4">
-                <p className={label}>Elsewhere</p>
-                <ul className="flex flex-col gap-2.5">
-                  {CONTACT_INFO.socials.map((s) => (
-                    <li key={s.name}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-1`}>
-                        {s.name}
-                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </nav>
-          </div>
-
+              );
+            })}
+            <div className="col-span-2 flex flex-col gap-4 sm:col-span-3 lg:col-span-1">
+              <p className={label}>Elsewhere</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2.5 lg:flex-col lg:gap-x-0">
+                {CONTACT_INFO.socials.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-1 whitespace-nowrap`}>
+                      {s.name}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
           {/* Studio facts */}
-          <div className="mt-20 grid gap-6 border-t border-[#161310]/20 pt-8 text-[15px] sm:grid-cols-3">
-            <p>
+          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#161310]/20 pt-8 text-[15px] sm:grid-cols-3 md:mt-20">
+            <p className="col-span-2 sm:col-span-1">
               Founder-led studio.
               <br />
               Build · Automate · Create · Grow.
@@ -188,7 +203,7 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
               <br />
               {CONTACT_INFO.location.split(" · ")[1] ?? "India"}
             </p>
-            <p className="sm:text-right">
+            <p className="text-right">
               Mon – Sat
               <br />
               9:00 – 20:00 IST
@@ -196,7 +211,7 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
           </div>
 
           {/* Legal + copyright */}
-          <div className="mt-8 flex flex-col gap-4 text-[13px] md:flex-row md:items-center md:justify-between">
+          <div className="mt-8 flex flex-col gap-4 text-[13px] lg:flex-row lg:items-center lg:justify-between lg:gap-8">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {legalLinks.map((item) => (
                 <li key={item.href}>
@@ -206,16 +221,17 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
                 </li>
               ))}
             </ul>
-            <p>&copy; {currentYear} Jayant Systems. All rights reserved.</p>
+            <p className="shrink-0">&copy; {currentYear} Jayant Systems. All rights reserved.</p>
           </div>
         </div>
 
-        {/* Edge-to-edge wordmark (decorative; the name is in the header and copyright) */}
-        <div aria-hidden="true" className="overflow-hidden px-2 pt-10 md:px-4">
+        {/* Edge-to-edge wordmark (decorative; the name is in the header and copyright).
+            Fills the width up to ~2000px viewports, then caps so ultrawide screens don't get a 300px-tall wordmark. */}
+        <div aria-hidden="true" className="overflow-hidden px-2 pt-8 md:px-4 md:pt-10">
           <p
             data-wordmark
             className="display select-none whitespace-nowrap text-center uppercase leading-[.78] text-[#F7F1EA]"
-            style={{ fontSize: "11.6vw", marginBottom: "-0.12em" }}
+            style={{ fontSize: "min(11.6vw, 232px)", marginBottom: "-0.12em" }}
           >
             Jayant Systems
           </p>
