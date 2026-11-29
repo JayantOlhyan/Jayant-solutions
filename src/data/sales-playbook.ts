@@ -7,7 +7,7 @@ export const proof = [
   },
   {
     name: "FarmIQ",
-    detail: "AgriTech tool. Won Elite Hack 1.0.",
+    detail: "AgriTech tool: crop and weather guidance for farmers in 11 languages.",
     use: "Product engineering and workflow demos",
     url: "https://farm-iq.netlify.app",
   },

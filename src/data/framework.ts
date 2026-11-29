@@ -327,7 +327,7 @@ const workMeta: Omit<WorkItem, "name" | "image" | "href">[] = [
   { id: "teachersathi", kind: "Own startup · SaaS", line: "AI lesson plans, slides and worksheets from any NCERT chapter.", divisions: ["custom-software", "ai-automation"], industries: ["education", "startups"] },
   { id: "healthkinator", kind: "Own product · Conference talk", line: "AI symptom checker in English and Hindi.", divisions: ["ai-automation", "custom-software"], industries: ["healthcare"] },
   { id: "msitwebsite", kind: "College website rebuild", line: "A modern, responsive portal for an engineering college.", divisions: ["websites-ecommerce", "design-branding"], industries: ["education"] },
-  { id: "farmiq", kind: "Hackathon winner", line: "Crop and weather guidance for farmers in 11 languages.", divisions: ["ai-automation"], industries: ["startups"] },
+  { id: "farmiq", kind: "Own product · AgriTech", line: "Crop and weather guidance for farmers in 11 languages.", divisions: ["ai-automation"], industries: ["startups"] },
   { id: "sentinelai", kind: "Hackathon build", line: "Real-time scam detection for SMS, email and links.", divisions: ["ai-automation"], industries: ["startups", "enterprises"] },
   { id: "feminyacademy", kind: "Client project · Education", line: "A beauty educator's online course academy.", divisions: ["websites-ecommerce", "design-branding"], industries: ["education", "creators"] },
   { id: "himaniclinic", kind: "Client project · Healthcare", line: "Clinic website for a Gurugram gynaecologist.", divisions: ["websites-ecommerce", "seo-growth-support"], industries: ["healthcare", "local-businesses"] },

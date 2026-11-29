@@ -61,6 +61,8 @@ const allPortfolioProjects: PortfolioProject[] = sharedCaseStudies.map((cs) => {
   };
 });
 
+const clientProjectCount = sharedCaseStudies.filter((c) => c.liveWebsite && c.client.toLowerCase().includes("client")).length;
+
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -82,9 +84,9 @@ export default function PortfolioPage() {
     },
     {
       index: "03",
-      number: "30+",
-      label: "Hackathon finals",
-      desc: "Including a win at Elite Hack 1.0",
+      number: `${clientProjectCount}`,
+      label: "Client launches",
+      desc: "Live websites for real businesses",
     },
     {
       index: "04",

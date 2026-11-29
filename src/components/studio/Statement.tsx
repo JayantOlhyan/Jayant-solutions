@@ -1,7 +1,7 @@
 const stickers = [
   { text: "Founder-led", style: { left: "2%", top: "-12%", rotate: "-6deg" } },
   { text: "Scope agreed in writing", style: { right: "3%", top: "-12%", rotate: "5deg" } },
-  { text: "Elite Hack 1.0 winner", style: { left: "10%", bottom: "-10%", rotate: "-3deg" } },
+  { text: "Live work, not mockups", style: { left: "10%", bottom: "-10%", rotate: "-3deg" } },
 ];
 
 /**

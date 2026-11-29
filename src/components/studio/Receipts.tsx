@@ -1,18 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
-import { projectCount } from "./data";
+import Image from "next/image";
+import Link from "next/link";
+import { projectCount, spotlight } from "./data";
 import { commitments } from "@/data/framework";
 
 /**
- * Social proof without testimonials: only facts a visitor can check.
+ * Commitments + the newest live work. The project cards come from `spotlight` (studio/data.ts),
+ * which picks the four most recently launched projects, so new work shows up here on its own.
  * Add real client quotes here only with the client's written permission.
  */
-const receipts = [
-  { big: "Winner", label: "Elite Hack 1.0", body: "FarmIQ — AI crop guidance for farmers in 11 languages.", href: "https://farm-iq.netlify.app", cta: "Open FarmIQ" },
-  { big: "Presented", label: "MRIIRS International AI Conference, 2026", body: "Presented Healthkinator, an AI symptom checker in English and Hindi.", href: "https://healthkinator-1.netlify.app", cta: "Open Healthkinator" },
-  { big: String(projectCount), label: "Live products you can open", body: "No mockups, no Dribbble shots. Every project on this page is deployed and clickable.", href: "/portfolio", cta: "See them all" },
-  { big: "Founder", label: "Led, start to finish", body: "Jayant Olhyan is involved in every project and accountable for what ships.", href: "/company/founder", cta: "Meet the founder" },
-];
-
 export default function Receipts() {
   return (
     <section aria-labelledby="receipts-title" className="py-24 md:py-36">
@@ -34,21 +30,51 @@ export default function Receipts() {
             ))}
           </ul>
         </div>
-        <h3 className="eyebrow mt-24 text-[var(--muted)]">Proof you can check</h3>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {receipts.map((r) => (
-            <li key={r.label} data-rise>
-              <a href={r.href} target={r.href.startsWith("http") ? "_blank" : undefined} rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined} className="group flex h-full flex-col justify-between gap-10 rounded-[24px] bg-[var(--sand)] p-7 transition-colors duration-300 hover:bg-[var(--ink)] hover:text-[var(--paper)] md:p-10">
-                <div className="flex items-start justify-between gap-6">
-                  <span className="display text-[40px] uppercase leading-none sm:text-[56px] md:text-[76px]">{r.big}</span>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--flame)] text-[var(--ink)] transition-transform duration-300 group-hover:rotate-45" aria-hidden="true"><ArrowUpRight className="size-5" /></span>
+        <div className="mt-24 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h3 className="eyebrow text-[var(--muted)]">Latest work</h3>
+            <span className="display-soft mt-3 block text-[28px] font-bold leading-tight tracking-[-0.03em] md:text-[36px]">Just launched, and live right now.</span>
+          </div>
+          <Link href="/portfolio" className="draw self-start text-[16px] font-medium sm:self-auto">
+            See all {projectCount} live projects
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {spotlight.map((p) => (
+            <li key={p.id} data-rise>
+              <Link
+                href={p.href}
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-[var(--sand)] transition-colors duration-300 hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[var(--hair)]">
+                  <Image
+                    src={p.image}
+                    alt={`${p.name} website`}
+                    fill
+                    sizes="(min-width: 1360px) 640px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+                  />
                 </div>
-                <div className="flex flex-col gap-2">
-                  <span className="text-[20px] font-medium">{r.label}</span>
-                  <span className="text-[15px] leading-relaxed opacity-75">{r.body}</span>
-                  <span className="draw mt-2 self-start text-[15px] font-medium">{r.cta}</span>
+                <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] opacity-70">
+                      {p.kind} · {p.industry}
+                    </span>
+                    <span
+                      className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--flame)] text-[var(--ink)] transition-transform duration-300 group-hover:rotate-45"
+                      aria-hidden="true"
+                    >
+                      <ArrowUpRight className="size-5" />
+                    </span>
+                  </div>
+                  <h4 className="display-soft text-[28px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[34px]">
+                    {p.name}
+                    <span className="block text-[18px] font-medium tracking-normal opacity-70 md:text-[20px]">{p.what}</span>
+                  </h4>
+                  <p className="text-[15px] leading-relaxed opacity-80">{p.outcome}</p>
+                  <span className="draw mt-auto self-start pt-2 text-[15px] font-medium">See the case study</span>
                 </div>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
