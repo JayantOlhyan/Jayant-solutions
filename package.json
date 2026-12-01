@@ -29,7 +29,7 @@
     "next-mdx-remote": "^6.0.0",
     "pdfkit": "^0.19.1",
     "razorpay": "^2.9.8",
-    "react": "^19.2.8",
+    "react": "^19.3.1",
     "react-dom": "^19.2.8",
     "tailwind-merge": "^3.7.0",
     "zod": "^4.4.3"
@@ -40,7 +40,7 @@
     "@emnapi/runtime": "^1.11.3",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.6",
-    "@types/react": "^19.2.18",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.4",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^10.15.0",
