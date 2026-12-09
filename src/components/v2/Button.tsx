@@ -42,7 +42,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    "group inline-flex items-center justify-center gap-2 rounded-full cursor-pointer select-none transition-colors duration-250 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus-visible:outline-2 focus-visible:outline-[#E8590C] focus-visible:outline-offset-2";
+    "press group inline-flex items-center justify-center gap-2 rounded-full cursor-pointer select-none transition-colors duration-250 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus-visible:outline-2 focus-visible:outline-[#E8590C] focus-visible:outline-offset-2";
   const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const arrowIcon = arrow ? (

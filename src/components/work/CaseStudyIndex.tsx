@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { spring } from "@/lib/motion";
 
 export type IndexItem = { id: string; name: string; kind: string; line: string; group: string; industry: string; image: string };
 
@@ -23,20 +25,36 @@ export default function CaseStudyIndex({ items, groups }: { items: IndexItem[]; 
               type="button"
               aria-pressed={g === t}
               onClick={() => setG(t)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[15px] font-medium transition-colors ${
-                g === t ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]" : "border-[var(--hair)] hover:border-[var(--ink)]"
+              className={`press relative inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[15px] font-medium ${
+                g === t ? "border-[var(--ink)] text-[var(--paper)]" : "border-[var(--hair)] hover:border-[var(--ink)]"
               }`}
             >
-              {t}
-              <span className={g === t ? "text-white/60" : "text-[var(--muted)]"}>{n}</span>
+              {g === t && (
+                <motion.span
+                  layoutId="work-filter-indicator"
+                  transition={spring.smooth}
+                  className="absolute -inset-px rounded-full bg-[var(--ink)]"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative">{t}</span>
+              <span className={`relative ${g === t ? "text-white/60" : "text-[var(--muted)]"}`}>{n}</span>
             </button>
           );
         })}
       </div>
       <p className="sr-only" aria-live="polite">{shown.length} case studies shown</p>
       <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout" initial={false}>
         {shown.map((w) => (
-          <li key={w.id} className="cs-fade">
+          <motion.li
+            key={w.id}
+            layout="position"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.15 } }}
+            transition={spring.smooth}
+          >
             <Link href={`/work/${w.id}`} className="group block">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[var(--sand)]">
                 <Image src={w.image} alt={`${w.name} — screenshot`} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -48,8 +66,9 @@ export default function CaseStudyIndex({ items, groups }: { items: IndexItem[]; 
               </p>
               <p className="mt-1 text-[15px] text-[var(--muted)]">{w.line}</p>
             </Link>
-          </li>
+          </motion.li>
         ))}
+        </AnimatePresence>
       </ul>
     </div>
   );
