@@ -2,20 +2,24 @@
 
 import { useId, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Monitor, Smartphone } from "lucide-react";
 import type { CaseStudy } from "@/data/content";
+import { slide, spring } from "@/lib/motion";
 
 type Step = { key: string; label: string; title: string; body: string };
 
 /** Problem → build → result, as a keyboard-friendly tab stepper. */
 function StoryStepper({ steps }: { steps: Step[] }) {
-  const [i, setI] = useState(0);
+  // Step and direction change together so the panel knows which way to slide.
+  const [[i, dir], setStep] = useState<[number, number]>([0, 0]);
+  const go = (n: number) => setStep(([cur]) => [n, n === cur ? 0 : n > cur ? 1 : -1]);
   const base = useId();
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
     const n = (i + (e.key === "ArrowRight" ? 1 : steps.length - 1)) % steps.length;
-    setI(n);
+    go(n);
     document.getElementById(`${base}-tab-${n}`)?.focus();
   };
   return (
@@ -29,14 +33,22 @@ function StoryStepper({ steps }: { steps: Step[] }) {
             aria-selected={i === n}
             aria-controls={`${base}-panel`}
             tabIndex={i === n ? 0 : -1}
-            onClick={() => setI(n)}
+            onClick={() => go(n)}
             onKeyDown={onKey}
-            className={`group flex min-h-[64px] flex-col items-start justify-between rounded-[16px] border p-3 text-left transition-colors md:p-4 ${
-              i === n ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]" : "border-[var(--hair)] hover:border-[var(--ink)]"
+            className={`press group relative flex min-h-[64px] flex-col items-start justify-between rounded-[16px] border p-3 text-left md:p-4 ${
+              i === n ? "border-[var(--ink)] text-[var(--paper)]" : "border-[var(--hair)] hover:border-[var(--ink)]"
             }`}
           >
-            <span className={`eyebrow ${i === n ? "text-white/60" : "text-[var(--muted)]"}`}>0{n + 1}</span>
-            <span className="text-[16px] font-medium md:text-[18px]">{s.label}</span>
+            {i === n && (
+              <motion.span
+                layoutId={`${base}-story-indicator`}
+                transition={spring.smooth}
+                className="absolute -inset-px rounded-[16px] bg-[var(--ink)]"
+                aria-hidden="true"
+              />
+            )}
+            <span className={`eyebrow relative ${i === n ? "text-white/60" : "text-[var(--muted)]"}`}>0{n + 1}</span>
+            <span className="relative text-[16px] font-medium md:text-[18px]">{s.label}</span>
           </button>
         ))}
       </div>
@@ -44,14 +56,29 @@ function StoryStepper({ steps }: { steps: Step[] }) {
         id={`${base}-panel`}
         role="tabpanel"
         aria-labelledby={`${base}-tab-${i}`}
-        className="mt-4 rounded-[20px] bg-[var(--paper)] p-6 md:p-8"
+        className="mt-4 overflow-hidden rounded-[20px] bg-[var(--paper)] p-6 md:p-8"
       >
-        <p className="eyebrow text-[var(--muted)]">{steps[i].title}</p>
-        <p key={steps[i].key} className="cs-fade mt-3 text-[19px] leading-[1.55] md:text-[22px]">
-          {steps[i].body}
-        </p>
+        <AnimatePresence mode="popLayout" custom={dir} initial={false}>
+          <motion.div
+            key={steps[i].key}
+            custom={dir}
+            variants={slide}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={spring.gentle}
+          >
+            <p className="eyebrow text-[var(--muted)]">{steps[i].title}</p>
+            <p className="mt-3 text-[19px] leading-[1.55] md:text-[22px]">{steps[i].body}</p>
+          </motion.div>
+        </AnimatePresence>
         <div className="mt-6 h-1 overflow-hidden rounded-full bg-[var(--hair)]" aria-hidden="true">
-          <div className="h-full bg-[var(--flame)] transition-[width] duration-500" style={{ width: `${((i + 1) / steps.length) * 100}%` }} />
+          <motion.div
+            className="h-full origin-left bg-[var(--flame)]"
+            initial={false}
+            animate={{ scaleX: (i + 1) / steps.length }}
+            transition={spring.smooth}
+          />
         </div>
       </div>
     </div>
@@ -70,10 +97,15 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
           role="switch"
           aria-checked={on}
           onClick={() => setOn((v) => !v)}
-          className="inline-flex min-h-11 items-center gap-3 rounded-full border border-[var(--ink)] px-2 py-1 pr-4 text-[15px] font-medium"
+          className="press inline-flex min-h-11 items-center gap-3 rounded-full border border-[var(--ink)] px-2 py-1 pr-4 text-[15px] font-medium"
         >
           <span className={`relative h-7 w-12 rounded-full transition-colors ${on ? "bg-[var(--flame)]" : "bg-[var(--hair)]"}`} aria-hidden="true">
-            <span className={`absolute top-1 size-5 rounded-full bg-[var(--ink)] transition-[left] duration-300 ${on ? "left-6" : "left-1"}`} />
+            <motion.span
+              className="absolute left-1 top-1 size-5 rounded-full bg-[var(--ink)]"
+              initial={false}
+              animate={{ x: on ? 20 : 0 }}
+              transition={spring.snappy}
+            />
           </span>
           Show {on ? "before" : "after"}
         </button>
@@ -105,12 +137,20 @@ function LivePreview({ url, name, image, mobileImage }: { url: string; name: str
                 type="button"
                 aria-pressed={mobile === m}
                 onClick={() => setMobile(m)}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors ${
-                  mobile === m ? "bg-[var(--ink)] text-[var(--paper)]" : ""
+                className={`press relative inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium ${
+                  mobile === m ? "text-[var(--paper)]" : ""
                 }`}
               >
-                <Icon className="size-4" aria-hidden="true" />
-                {label}
+                {mobile === m && (
+                  <motion.span
+                    layoutId={`preview-size-${host}`}
+                    transition={spring.smooth}
+                    className="absolute inset-0 rounded-full bg-[var(--ink)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon className="relative size-4" aria-hidden="true" />
+                <span className="relative">{label}</span>
               </button>
             ))}
           </div>
@@ -159,6 +199,7 @@ function LivePreview({ url, name, image, mobileImage }: { url: string; name: str
 /** Feature list where each item can be "checked off" — a quick scan of what shipped. */
 function FeatureBoard({ features, tech }: { features: string[]; tech: string[] }) {
   const [open, setOpen] = useState<string | null>(features[0] ?? null);
+  const board = useId();
   return (
     <div className="grid gap-8 md:grid-cols-12">
       <ul className="flex flex-col gap-2 md:col-span-7">
@@ -169,12 +210,18 @@ function FeatureBoard({ features, tech }: { features: string[]; tech: string[] }
               aria-pressed={open === f}
               onClick={() => setOpen(f)}
               onMouseEnter={() => setOpen(f)}
-              className={`flex w-full min-h-14 items-center gap-4 rounded-[14px] border px-4 text-left text-[17px] font-medium transition-colors ${
-                open === f ? "border-[var(--flame)] bg-[var(--paper)]" : "border-[var(--hair)]"
-              }`}
+              className="press relative flex w-full min-h-14 items-center gap-4 rounded-[14px] border border-[var(--hair)] px-4 text-left text-[17px] font-medium"
             >
-              <span className="eyebrow w-6 text-[var(--muted)]">{String(n + 1).padStart(2, "0")}</span>
-              {f}
+              {open === f && (
+                <motion.span
+                  layoutId={`feature-indicator-${board}`}
+                  transition={spring.smooth}
+                  className="absolute -inset-px rounded-[14px] border border-[var(--flame)] bg-[var(--paper)]"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="eyebrow relative w-6 text-[var(--muted)]">{String(n + 1).padStart(2, "0")}</span>
+              <span className="relative">{f}</span>
             </button>
           </li>
         ))}

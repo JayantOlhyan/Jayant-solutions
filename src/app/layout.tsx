@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import SEOLinks from "@/components/SEOLinks";
 import SiteFooter from "@/components/v2/SiteFooter";
 import SmoothScroll from "@/components/v2/motion/SmoothScroll";
+import MotionProvider from "@/components/v2/motion/MotionProvider";
 import PWAHandler from "@/components/PWAHandler";
 import JsonLd from "@/components/seo/JsonLd";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
@@ -108,6 +109,7 @@ export default function RootLayout({
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${inter.variable} ${bricolage.variable} ${manrope.variable} h-full`} suppressHydrationWarning>
       <head></head>
       <body className={`min-h-full bg-bg-base text-text-base flex flex-col justify-between transition-colors duration-300 antialiased`}>
+        <MotionProvider>
         <SmoothScroll>
           <GoogleAnalytics />
           <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -124,6 +126,7 @@ export default function RootLayout({
             industries={industries.map((i) => ({ name: i.name, href: `/industries/${i.slug}` }))}
           />
         </SmoothScroll>
+        </MotionProvider>
       </body>
     </html>
   );

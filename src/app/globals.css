@@ -845,3 +845,21 @@ html.no-intro .studio .fade-in { animation-delay: calc(.35s + var(--i, 0) * 80ms
 @keyframes cs-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .cs-fade { animation: cs-fade .35s ease both; }
 @media (prefers-reduced-motion: reduce) { .cs-fade { animation: none; } }
+
+/* ==========================================================================
+   Micro-interactions (press feedback). Uses the individual `scale` property so it
+   never fights hover transforms; transitions keep it interruptible.
+   ========================================================================== */
+.press, .studio .btn-ink, .studio .btn-line, .studio .pill, .hog-btn {
+  transition-property: color, background-color, border-color, box-shadow, transform, scale;
+  transition-duration: .25s, .25s, .25s, .2s, .25s, .15s;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.press, .studio .btn-ink, .studio .btn-line, .studio .pill, .hog-btn):not(:disabled, [aria-disabled="true"]):active { scale: .97; }
+}
+/* No stuck hover lift on touch screens */
+@media (hover: none) {
+  .studio .btn-ink:hover, .hog-btn:hover { transform: none; }
+  .studio .btn-ink:hover .dot { transform: none; }
+}
