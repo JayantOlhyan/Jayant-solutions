@@ -33,6 +33,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Fonts + JPEG screenshots read from disk by the social preview card (src/lib/seo/social-card.tsx).
+  outputFileTracingIncludes: {
+    "/opengraph-image": ["./src/og-assets/**"],
+    "/twitter-image": ["./src/og-assets/**"],
+  },
   images: {
     remotePatterns: [
       {

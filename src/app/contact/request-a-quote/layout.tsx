@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/contact/request-a-quote",
   },
-  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Jayant Systems — You run the business. We handle the digital." }], 
+  openGraph: { images: [{ url: "/opengraph-image?v=2", width: 1200, height: 630, alt: "Jayant Systems — You run the business. We handle the digital. Websites, software and AI automation." }], 
     title: "Request a Custom Project Scope & Quote | JAYANT SYSTEMS",
     description: "Submit your project details to receive a fixed-scope technical proposal, deliverable breakdown, and transparent milestone quote within 24 business hours.",
     url: "https://jayant-systems.online/contact/request-a-quote",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     type: "website",
   },
-  twitter: { images: ["/twitter-image"], 
+  twitter: { images: ["/twitter-image?v=2"], 
     card: "summary_large_image",
     title: "Request a Custom Project Scope & Quote | JAYANT SYSTEMS",
     description: "Submit your project details to receive a fixed-scope technical proposal, deliverable breakdown, and transparent milestone quote within 24 business hours.",
