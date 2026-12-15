@@ -57,6 +57,7 @@
 - [Pricing](https://jayant-systems.online/pricing): Engagement models and how quotations work: a defined quote before work begins.
 - [Maintenance plans](https://jayant-systems.online/pricing/maintenance-plans): Ongoing updates, backups, monitoring and fixes.
 - [Enterprise plans](https://jayant-systems.online/pricing/enterprise-plans): Larger, multi-workstream engagements.
+- [Website buyer guide](https://jayant-systems.online/resources/website-buyer-guide): Compare Delhi web developers, first-year costs and handover terms.
 - [FAQ](https://jayant-systems.online/faq): Straight answers on cost, timelines, ownership, support, NDAs, hosting and security.
 - [Contact](https://jayant-systems.online/contact): Send a project brief, book a 15-minute call or reach the founder on WhatsApp or email.
 - [Request a quote](https://jayant-systems.online/contact/request-a-quote): Ask for a written quotation for a defined scope.
@@ -74,8 +75,15 @@
 - [Teacher Sathi](https://teacher-sathi.online): AI lesson plans, slides and worksheets from any NCERT chapter. (Own startup · SaaS)
 - [Healthkinator](https://healthkinator-1.netlify.app): AI symptom checker in English and Hindi. (Own product · Conference talk)
 - [MSIT Website Enhancement](https://msit-website.netlify.app): A modern, responsive portal for an engineering college. (College website rebuild)
-- [FarmIQ](https://farm-iq.netlify.app): Crop and weather guidance for farmers in 11 languages. (Hackathon winner)
+- [FarmIQ](https://farm-iq.netlify.app): Crop and weather guidance for farmers in 11 languages. (Own product · AgriTech)
 - [Sentinel AI](https://sentinel-ai-1.netlify.app): Real-time scam detection for SMS, email and links. (Hackathon build)
+- [Feminy Academy](https://feminy.academy): A beauty educator's online course academy. (Client project · Education)
+- [Dr. Himani Kundoo](https://himani-malhan-clinic.netlify.app): Clinic website for a Gurugram gynaecologist. (Client project · Healthcare)
+- [Arham Estate](https://arham-estate.netlify.app): Premium property showcase for a Kolkata firm. (Client project · Real estate)
+- [Jat Bhawan Najafgarh](https://jat-samaj-najafgarh.in): Donations and hall booking for a Najafgarh community hall. (Client project · Community)
+- [ThreatTrace AI](https://threat-trace-ai.netlify.app): AI forensics for suspicious email. (Own product · AI security)
+- [GateSathi](https://gate-sathi.netlify.app): Free digital visitor register for government schools. (Own product)
+- [FoodBridge](https://food-bridge-01.netlify.app): Matches surplus event food with nearby NGOs. (Own product)
 - [KhelClan](https://khelclan.online): Home of an offline sports community in Delhi NCR. (Own project)
 - [CivicSetu](https://civicsetu-1.netlify.app/): Grievance platform for citizens, authorities and NGOs. (Hackathon build)
 - [Yaperz](https://yaperz.netlify.app): A streetwear brand's own online store. (Client project · E-commerce)

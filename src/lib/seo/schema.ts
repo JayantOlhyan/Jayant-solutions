@@ -48,9 +48,7 @@ export interface PricingPackageData {
 export function createOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    // Organization + ProfessionalService (a LocalBusiness subtype) so local and AI
-    // search get hours, area and service region (checklist 3A / 7B).
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": "Organization",
     "@id": `${BASE_URL}/#organization`,
     "name": "JAYANT SYSTEMS",
     "alternateName": "Jayant Systems",
@@ -66,23 +64,12 @@ export function createOrganizationSchema() {
     },
     "email": "jayantwebaisystems@gmail.com",
     "telephone": "+91-9667344125",
-    "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Dwarka, New Delhi",
       "addressRegion": "Delhi",
       "addressCountry": "IN"
     },
-    // Dwarka, New Delhi (area centre — the studio works remotely; no walk-in office)
-    "geo": { "@type": "GeoCoordinates", "latitude": 28.5921, "longitude": 77.046 },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "09:00",
-        "closes": "20:00"
-      }
-    ],
     "areaServed": [
       { "@type": "City", "name": "New Delhi" },
       { "@type": "AdministrativeArea", "name": "Delhi NCR" },
@@ -94,6 +81,14 @@ export function createOrganizationSchema() {
       "telephone": "+91-9667344125",
       "email": "jayantwebaisystems@gmail.com",
       "contactType": "customer service",
+      "hoursAvailable": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "20:00"
+        }
+      ],
       "availableLanguage": ["en", "hi"]
     },
     "founder": {
@@ -312,7 +307,7 @@ export function createProfilePageSchema() {
       "url": `${BASE_URL}/company/founder`,
       "mainEntityOfPage": `${BASE_URL}/company/founder`,
       "jobTitle": "Founder & Lead Software Engineer",
-      "image": `${BASE_URL}/images/jayant-olhyan.jpg`,
+      "image": `${BASE_URL}/jayant.webp`,
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "New Delhi",

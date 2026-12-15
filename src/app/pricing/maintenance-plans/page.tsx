@@ -84,6 +84,10 @@ export default function MaintenancePlansPage() {
 
         <Section kicker="Good to know" title="Support, in writing">
           <FaqList items={notes} />
+          <p className="mt-6">
+            Already a client? <Link className="underline" href="/support/service-status">Check service status</Link>
+            {" "}or <Link className="underline" href="/support/report-a-bug">report a bug</Link>.
+          </p>
         </Section>
 
         <CtaBand service="seo-growth-support" />

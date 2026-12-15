@@ -57,6 +57,7 @@
 - [Pricing](https://jayant-systems.online/pricing): Engagement models and how quotations work: a defined quote before work begins.
 - [Maintenance plans](https://jayant-systems.online/pricing/maintenance-plans): Ongoing updates, backups, monitoring and fixes.
 - [Enterprise plans](https://jayant-systems.online/pricing/enterprise-plans): Larger, multi-workstream engagements.
+- [Website buyer guide](https://jayant-systems.online/resources/website-buyer-guide): Compare Delhi web developers, first-year costs and handover terms.
 - [FAQ](https://jayant-systems.online/faq): Straight answers on cost, timelines, ownership, support, NDAs, hosting and security.
 - [Contact](https://jayant-systems.online/contact): Send a project brief, book a 15-minute call or reach the founder on WhatsApp or email.
 - [Request a quote](https://jayant-systems.online/contact/request-a-quote): Ask for a written quotation for a defined scope.
@@ -74,8 +75,15 @@
 - [Teacher Sathi](https://teacher-sathi.online): AI lesson plans, slides and worksheets from any NCERT chapter. (Own startup · SaaS)
 - [Healthkinator](https://healthkinator-1.netlify.app): AI symptom checker in English and Hindi. (Own product · Conference talk)
 - [MSIT Website Enhancement](https://msit-website.netlify.app): A modern, responsive portal for an engineering college. (College website rebuild)
-- [FarmIQ](https://farm-iq.netlify.app): Crop and weather guidance for farmers in 11 languages. (Hackathon winner)
+- [FarmIQ](https://farm-iq.netlify.app): Crop and weather guidance for farmers in 11 languages. (Own product · AgriTech)
 - [Sentinel AI](https://sentinel-ai-1.netlify.app): Real-time scam detection for SMS, email and links. (Hackathon build)
+- [Feminy Academy](https://feminy.academy): A beauty educator's online course academy. (Client project · Education)
+- [Dr. Himani Kundoo](https://himani-malhan-clinic.netlify.app): Clinic website for a Gurugram gynaecologist. (Client project · Healthcare)
+- [Arham Estate](https://arham-estate.netlify.app): Premium property showcase for a Kolkata firm. (Client project · Real estate)
+- [Jat Bhawan Najafgarh](https://jat-samaj-najafgarh.in): Donations and hall booking for a Najafgarh community hall. (Client project · Community)
+- [ThreatTrace AI](https://threat-trace-ai.netlify.app): AI forensics for suspicious email. (Own product · AI security)
+- [GateSathi](https://gate-sathi.netlify.app): Free digital visitor register for government schools. (Own product)
+- [FoodBridge](https://food-bridge-01.netlify.app): Matches surplus event food with nearby NGOs. (Own product)
 - [KhelClan](https://khelclan.online): Home of an offline sports community in Delhi NCR. (Own project)
 - [CivicSetu](https://civicsetu-1.netlify.app/): Grievance platform for citizens, authorities and NGOs. (Hackathon build)
 - [Yaperz](https://yaperz.netlify.app): A streetwear brand's own online store. (Client project · E-commerce)
@@ -192,6 +200,135 @@ Launch better. Stay optimised. Keep improving.
 - Ongoing support: Continued assistance is available under agreed support plans.
 - Cost transparency: Hosting, subscriptions and third-party expenses are disclosed separately.
 - Founder-led execution: Direct founder involvement and accountability.
+
+## [Website development](https://jayant-systems.online/services/website-development)
+
+### How can I keep search traffic during a redesign?
+Export the pages that bring visitors before changing URLs. Keep working addresses where possible, redirect each moved page to its closest replacement and check clicks and missing pages after launch. Rankings can still change.
+
+### How much should I budget for a business website in Delhi?
+Ask for separate costs for design, development, copy, migration and integrations. Add a year of hosting, licences and support. A brochure site with a contact form and a booking site with live availability need different estimates even if both have five pages.
+
+### Do you build on WordPress or custom code?
+Both are possible. We recommend the option that fits how your team will update the site; most of our builds use Next.js with a CMS where needed.
+
+### Will the site work on phones?
+Yes. Every page is designed and tested for mobile, tablet and desktop before handover.
+
+### Can you redesign my existing site?
+Yes. We review what you have, keep what works and rebuild the rest.
+
+## [Custom software development](https://jayant-systems.online/services/custom-software-development)
+
+### When is custom software better than a ready-made CRM?
+Try your hardest workflow in the CRM first. If a sales rep can assign a lead, record consent and schedule follow-up without copying data, start there. Consider custom development when a recurring gap costs more than building and maintaining the missing feature.
+
+### How do you price custom software?
+After a scoping call we write down the requirements and give a defined quotation. Hosting and third-party costs are listed separately.
+
+### Can it grow with us?
+We start with what you need now and structure the code so new modules can be added later.
+
+## [SaaS development](https://jayant-systems.online/services/saas-development)
+
+### How do I check that customer accounts stay separate?
+Create two test companies and assign users different roles. Ask for a demonstration that reports, exports and search results respect both company and role boundaries. Include those checks in every release.
+
+### Do you build the whole product?
+Yes: planning, design, development and deployment. We can also work alongside an existing team.
+
+### Who owns the code?
+Ownership, source-code access and licences are defined in the project agreement before work begins.
+
+## [MVP development](https://jayant-systems.online/services/mvp-development)
+
+### What should I leave out of my first MVP?
+Keep the shortest path to a meaningful commitment. For a booking product, let customers request a slot and receive confirmation. Staff can assign slots manually until demand justifies automatic scheduling.
+
+### How long does an MVP take?
+It depends on scope. We agree a delivery schedule before work begins and share progress throughout.
+
+### What happens after launch?
+We can keep improving it with you under a monthly partnership, or hand it over with documentation.
+
+## [API development & integration](https://jayant-systems.online/services/api-development)
+
+### How do I prevent duplicate orders when an integration retries?
+Give each order a stable reference. Check whether the receiving system can recognise a repeated request and return the original result. Test a timeout after the first order is saved before enabling automatic retries.
+
+### Can you work with our existing software?
+Usually yes, if it exposes an API or export. We check this in the discovery call.
+
+## [Mobile app development](https://jayant-systems.online/services/mobile-app-development)
+
+### Is a cross-platform app the best choice for a small team?
+A shared codebase suits similar Android and iOS journeys. Prototype the hardest device feature first, such as offline scanning or background location. Compare reliability on real devices before committing to a framework.
+
+### Do I need an app or a mobile website?
+Many businesses only need a fast mobile web app. We recommend a store app only when it adds something real, like notifications or offline use.
+
+## [AI development](https://jayant-systems.online/services/ai-development)
+
+### How do I choose the best AI model for my business?
+Build a test set from anonymised examples, including ambiguous requests. Record the expected answer, acceptable delay and cost per completed task. Compare models on the same examples and count how often a person has to correct the output.
+
+### Is our data safe with AI?
+We design what data the model can see, which provider is used and how it's stored, and agree it with you before building.
+
+### Which AI models do you use?
+Whichever suits the task: commercial APIs or open-source models. We explain the trade-offs.
+
+## [AI chatbot development](https://jayant-systems.online/services/ai-chatbot-development)
+
+### When should a WhatsApp chatbot hand a conversation to a person?
+Offer a human route on request, when approved material has no answer or when a decision needs authority, such as a refund exception. Test that a named queue receives the context and the customer knows what happens next.
+
+### Will it make things up?
+We restrict it to your approved content and make it hand off when it isn't sure. We test it on your real questions before launch.
+
+### Does it work on WhatsApp?
+Yes, through the WhatsApp Business API, using message templates approved by Meta.
+
+## [Business automation](https://jayant-systems.online/services/business-automation)
+
+### Do I need AI to automate lead follow-up?
+Use rules when the form already captures location, interest and preferred contact time. AI may help classify free-text messages. Route uncertain cases to a person and compare the result with manual routing.
+
+### Which business process should I automate first?
+Start with a frequent task that follows clear rules and is easy to reverse. For example, route new enquiries by branch and send missing branch names to a review queue. Measure minutes saved after checking exceptions.
+
+### Which tools do you use?
+Your existing tools where possible, connected through their APIs or platforms like n8n. We avoid adding tools you don't need.
+
+### What if a step fails?
+We add checks and alerts so failures are visible and can be retried.
+
+## [Technology consulting](https://jayant-systems.online/services/technology-consulting)
+
+### Should we replace our current software or integrate it?
+Map one failed handoff. If the existing system keeps accurate records and only the transfer breaks, test an integration. If it cannot represent the required information, compare replacement and migration costs.
+
+### Do we have to hire you to build it afterwards?
+No. The plan is yours to use with any team.
+
+## [UI/UX design](https://jayant-systems.online/services/ui-ux-design)
+
+### How can I tell whether a redesign improved enquiries?
+Record how many visitors start and finish the form, split by device. Watch people attempt the same task on both versions and compare completion rates for similar traffic sources. Check lead quality with the sales team.
+
+### Do you design in Figma?
+Yes, and we hand over organised files and components your developers can follow.
+
+## [Cloud & DevOps](https://jayant-systems.online/services/cloud-and-devops)
+
+### What should a website maintenance plan include?
+Agree who monitors downtime, installs updates and restores backups. Ask how often restores are tested, how much data you could lose and when a person will respond to an incident. Record each commitment in the support agreement.
+
+### What support hours do you offer?
+Automated monitoring runs continuously. Response times for people are set in your support plan, so you know exactly what to expect.
+
+### Who pays for hosting?
+Hosting is billed to your account where possible and listed separately from our fees.
 
 ## FAQ
 ### Do you only build websites?

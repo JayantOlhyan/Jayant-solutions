@@ -46,7 +46,7 @@ export function SiteFooter({ services = [], industries = [] }: { services?: Foot
     { name: "Case studies", href: "/resources/case-studies" },
     { name: "Verified delivery", href: "/company/testimonials" },
     { name: "Tools & platforms", href: "/company/partners" },
-    { name: "Insights", href: "/blog" },
+    { name: "Website buyer guide", href: "/resources/website-buyer-guide" },
     { name: "Pricing", href: "/pricing" },
     { name: "FAQ", href: "/faq" },
     { name: "Support", href: "/support" },

@@ -95,6 +95,7 @@ export default function SubServicePage({ slug }: { slug: string }) {
           <LinkCards
             items={[
               ...(divLive ? [{ href: divisionHref(d.slug), title: d.name, desc: d.promise, meta: `Division ${d.num}` }] : []),
+              ...(slug === "website-development" ? [{ href: "/resources/website-buyer-guide", title: "How to choose a web developer in Delhi", desc: "Compare first-year costs, delivery and handover.", meta: "Buyer guide" }] : []),
               ...related,
               ...industryCards,
             ].slice(0, 6)}

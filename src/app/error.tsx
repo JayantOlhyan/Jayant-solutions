@@ -36,9 +36,9 @@ export default function Error({
     },
     {
       title: "Browse Resources",
-      description: "Explore our guides and insights.",
+      description: "Download the company profile and project portfolio.",
       linkText: "View Resources",
-      href: "/resources",
+      href: "/resources/downloads",
       icon: <BookOpen className="size-6 text-primary" />,
     },
     {

@@ -32,6 +32,9 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: Production SEO regression tests
+        run: CONTEXT=production npx tsx --test tests/seo.test.ts tests/analytics.test.ts
+
       - name: Sales cockpit regression tests
         run: npm run test:sales
 

@@ -14,7 +14,7 @@ export default function SEOLinks() {
     pathname === "/contact" ||
     pathname === "/contact/book-a-consultation" ||
     // Framework pages render their own related-links section.
-    ["/about", "/process", "/faq", "/support/service-status", "/support/client-portal", "/resources/case-studies"].includes(pathname ?? "") ||
+    ["/about", "/process", "/faq", "/support/service-status", "/support/client-portal", "/resources/case-studies", "/resources/website-buyer-guide"].includes(pathname ?? "") ||
     /^\/(services|industries|company|pricing)(\/|$)/.test(pathname ?? "")
   ) {
     return null;
@@ -49,9 +49,9 @@ export default function SEOLinks() {
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                <Link href="/resources/website-buyer-guide" className="hover:text-primary transition-colors flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-primary/60" />
-                  Engineering Blog
+                  Website buyer guide
                 </Link>
               </li>
             </ul>

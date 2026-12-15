@@ -16,7 +16,7 @@ const pagesWithInPageBreadcrumbs = new Set([
   "/cookies", "/disclaimer", "/faq",
   "/pricing", "/pricing-policy", "/pricing/enterprise-plans", "/pricing/maintenance-plans",
   "/privacy",
-  "/resources/case-studies", "/resources/downloads", "/resources/industries-we-serve", "/resources/technologies-we-use",
+  "/resources/website-buyer-guide", "/resources/case-studies", "/resources/downloads", "/resources/industries-we-serve", "/resources/technologies-we-use",
   "/services/ai-chatbot-development", "/services/ai-development", "/services/api-development",
   "/services/business-automation", "/services/cloud-and-devops", "/services/custom-software-development",
   "/services/mobile-app-development", "/services/mvp-development",
@@ -36,7 +36,11 @@ export default function Breadcrumbs() {
 
   const breadcrumbItems = [
     { name: "Home", url: "/" },
-    ...paths.map((path, index) => {
+    ...paths.flatMap((path, index) => {
+      if (index === 0 && path === "company") return [{ name: "About", url: "/about" }];
+      if (index === 0 && path === "resources") {
+        return pathname === "/resources/case-studies" ? [{ name: "Work", url: "/portfolio" }] : [];
+      }
       const url = "/" + paths.slice(0, index + 1).join("/");
       const name = path
         .split("-")

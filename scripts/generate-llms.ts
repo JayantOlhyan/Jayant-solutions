@@ -54,6 +54,7 @@ async function main() {
       ["Pricing", "/pricing", "Engagement models and how quotations work: a defined quote before work begins."],
       ["Maintenance plans", "/pricing/maintenance-plans", "Ongoing updates, backups, monitoring and fixes."],
       ["Enterprise plans", "/pricing/enterprise-plans", "Larger, multi-workstream engagements."],
+      ["Website buyer guide", "/resources/website-buyer-guide", "Compare Delhi web developers, first-year costs and handover terms."],
       ["FAQ", "/faq", "Straight answers on cost, timelines, ownership, support, NDAs, hosting and security."],
       ["Contact", "/contact", "Send a project brief, book a 15-minute call or reach the founder on WhatsApp or email."],
       ["Request a quote", "/contact/request-a-quote", "Ask for a written quotation for a defined scope."],
@@ -101,6 +102,10 @@ async function main() {
     "## Commitments",
     ...f.commitments.map((c) => `- ${c.name}: ${c.line}`),
     "",
+    ...subServices.flatMap(s => [
+      `## [${s.name}](${base}/services/${s.slug})`, "",
+      ...s.faqs.flatMap(({ q, a }) => [`### ${q}`, a, ""]),
+    ]),
     "## FAQ",
     ...[...f.faqs, ...f.extraFaqs].flatMap((q) => [`### ${q.q}`, q.a, ""]),
   ];

@@ -28,7 +28,7 @@ const securityHeaders = [
   },
   {
     key: "Content-Security-Policy",
-    value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://app.cal.com https://*.ingest.sentry.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://api.razorpay.com https://cal.com https://*.ingest.sentry.io; frame-src 'self' https://api.razorpay.com https://cal.com;",
+    value: "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://app.cal.com https://*.ingest.sentry.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https://www.google-analytics.com data: blob: https://images.unsplash.com https://*.supabase.co; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.supabase.co https://api.razorpay.com https://cal.com https://*.ingest.sentry.io; frame-src 'self' https://api.razorpay.com https://cal.com;",
   },
 ];
 
@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
   
   async redirects() {
     return [
+      { source: '/company', destination: '/about', permanent: true },
+      { source: '/resources', destination: '/resources/downloads', permanent: true },
       {
         source: '/resources/industries-we-serve',
         destination: '/industries',

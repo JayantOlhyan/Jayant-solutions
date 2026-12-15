@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLenis } from "@/components/v2/motion/SmoothScroll";
 import { CONTACT_INFO } from "./data";
 
@@ -109,8 +109,9 @@ export default function StudioHeader() {
               9:00 – 20:00 IST
             </span>
             <button type="button" onClick={(e) => openOverlay(e.currentTarget)} className="btn-ink whitespace-nowrap !min-h-11 !text-[15px] !py-1 !pl-4 !pr-1" aria-haspopup="dialog">
-              Let&apos;s talk
-              <span className="dot !h-9 !w-9" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+              <span className="lg:hidden">Menu<span className="sr-only"> and contact</span></span>
+              <span className="hidden lg:inline">Let&apos;s talk</span>
+              <span className="dot !h-9 !w-9" aria-hidden="true"><Menu className="size-4 lg:hidden" /><ArrowUpRight className="hidden size-4 lg:block" /></span>
             </button>
           </div>
         </div>
@@ -141,6 +142,7 @@ export default function StudioHeader() {
                 ["About", "/about"],
                 ["Process", "/process"],
                 ["Pricing", "/pricing"],
+                ["Website buyer guide", "/resources/website-buyer-guide"],
               ].map(([label, href]) => (
                 <a key={href} href={href} onClick={close} className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-4 text-[15px] hover:bg-[var(--flame)] hover:text-[var(--ink)]">
                   {label}

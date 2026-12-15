@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo/page";
 import { commitments, processSteps, processTagline } from "@/data/framework";
 import { CommitmentGrid, CtaBand, PageHero, PrimaryCta, Section, StudioPage } from "@/components/framework/blocks";
@@ -17,6 +18,16 @@ const detail: Record<string, string> = {
   Verify: "Testing on real devices and against the acceptance criteria we agreed in step two.",
   Launch: "Deployment, documentation and handover of the agreed files, credentials and access.",
   "Support & improve": "Fixes and improvements continue under a support plan, if you choose one.",
+};
+
+const stepLinks: Record<string, [string, string]> = {
+  Discover: ["/resources/downloads", "Download our company profile"],
+  Define: ["/contact/request-a-quote", "Request a written quote"],
+  Design: ["/services/ui-ux-design", "Explore interface design"],
+  Build: ["/resources/technologies-we-use", "Review our technology choices"],
+  Verify: ["/resources/case-studies", "See examples of delivered work"],
+  Launch: ["/services/cloud-and-devops", "Explore hosting and deployment"],
+  "Support & improve": ["/pricing/maintenance-plans", "Compare support plans"],
 };
 
 export default function ProcessPage() {
@@ -43,6 +54,11 @@ export default function ProcessPage() {
                 <div className="md:col-span-7">
                   <p className="text-[18px] font-medium">{s.line}</p>
                   <p className="mt-2 text-[16px] leading-[1.6] text-[var(--muted)]">{detail[s.name]}</p>
+                  {stepLinks[s.name] && (
+                    <Link href={stepLinks[s.name][0]} className="mt-3 inline-block underline underline-offset-4">
+                      {stepLinks[s.name][1]}
+                    </Link>
+                  )}
                 </div>
               </li>
             ))}

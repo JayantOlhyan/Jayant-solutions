@@ -1,9 +1,9 @@
 "use client";
 
+import { CookieSettings } from "@/components/analytics/GoogleAnalytics";
 import React, { useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export default function CookiePolicyPage() {
   const [activeSection, setActiveSection] = useState("1. What Are Cookies?");
@@ -23,7 +23,7 @@ export default function CookiePolicyPage() {
       title: "2. How We Use Cookies",
       content: (
         <>
-          <p>We use cookies to make our website work properly, enhance your browsing experience, analyze site traffic, and personalize content. Cookies also help us understand how visitors use our website so we can improve my services.</p>
+          <p>We use essential cookies to run the site. With your permission, Google Analytics helps us understand visits, contact clicks and enquiry submissions.</p>
         </>
       )
     },
@@ -37,7 +37,7 @@ export default function CookiePolicyPage() {
             <li><strong>Essential Cookies:</strong> Necessary for the website to function properly.</li>
             <li><strong>Performance Cookies:</strong> Help us understand how visitors interact with our website.</li>
             <li><strong>Functionality Cookies:</strong> Remember your preferences and provide enhanced features.</li>
-            <li><strong>Targeting/Advertising Cookies:</strong> Used to deliver relevant ads and measure campaign effectiveness.</li>
+
           </ul>
         </>
       )
@@ -47,7 +47,7 @@ export default function CookiePolicyPage() {
       title: "4. Managing Your Preferences",
       content: (
         <>
-          <p>You can choose to accept or reject cookies. You can update your cookie preferences at any time by clicking the &quot;Cookie Settings&quot; button on our website. You can also set your browser to refuse cookies or alert you when cookies are being sent.</p>
+          <p>Use the settings on this page to allow or decline Google Analytics. Analytics stay off until you allow them. We store your choice in this browser. You can withdraw permission here at any time.</p>
         </>
       )
     },
@@ -112,7 +112,7 @@ export default function CookiePolicyPage() {
               </p>
               
               <div className="flex flex-wrap gap-4 text-[10px] font-mono font-bold text-text-muted">
-                <span className="flex items-center gap-1">📅 Last Updated: 12 May 2025</span>
+                <span className="flex items-center gap-1">📅 Last Updated: 15 December 2026</span>
                 <span className="flex items-center gap-1">🗓️ Effective Date: 12 May 2025</span>
               </div>
             </div>
@@ -169,12 +169,7 @@ export default function CookiePolicyPage() {
                 <p className="text-[10px] text-text-muted leading-relaxed">
                   You can control and manage cookies at any time. Your preferences help us improve your experience while respecting your privacy.
                 </p>
-                <button
-                  onClick={() => alert("Cookie settings panel is a placeholder.")}
-                  className="w-full text-center border border-border-custom bg-white hover:bg-neutral-50 dark:bg-card-bg dark:hover:bg-neutral-900 py-2 text-[10px] font-mono font-bold rounded-lg block mt-2 text-text-base"
-                >
-                  Manage Preferences
-                </button>
+                <CookieSettings />
               </div>
             </div>
 

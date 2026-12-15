@@ -29,10 +29,10 @@ export default function SupportPage() {
       icon: "❓",
     },
     {
-      title: "Knowledge Base",
-      desc: "Browse our guides and documentation.",
-      cta: "Browse Articles",
-      href: "/blog",
+      title: "Maintenance plans",
+      desc: "Compare ongoing updates, monitoring and fixes.",
+      cta: "Review support plans",
+      href: "/pricing/maintenance-plans",
       icon: "📖",
     },
     {
@@ -45,10 +45,10 @@ export default function SupportPage() {
   ];
 
   const footerLinks = [
-    { label: "Community", desc: "Join our community & get help", icon: <UsersIcon className="size-5 text-primary" />, href: "/company/partners" },
+    { label: "Tools and platforms", desc: "See the tools we work with", icon: <UsersIcon className="size-5 text-primary" />, href: "/company/partners" },
     { label: "WhatsApp", desc: "Message us on WhatsApp", icon: <MessageSquare className="size-5 text-primary" />, href: "https://wa.me/919667344125" },
     { label: "Service status", desc: "Report an outage or incident", icon: <Laptop className="size-5 text-primary" />, href: "/support/service-status" },
-    { label: "Video Tutorials", desc: "Watch step-by-step video guides", icon: <Video className="size-5 text-primary" />, href: "https://youtube.com" },
+    { label: "YouTube", desc: "Visit the studio channel", icon: <Video className="size-5 text-primary" />, href: "https://www.youtube.com/@JayantWebAISystems" },
   ];
 
   return (

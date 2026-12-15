@@ -67,7 +67,7 @@ export function FounderDoodleFooter({ services = [], industries = [] }: { servic
         { label: "Case studies", href: "/resources/case-studies" },
         { label: "Verified delivery", href: "/company/testimonials" },
         { label: "Tools & platforms", href: "/company/partners" },
-        { label: "Insights", href: "/blog" },
+        { label: "Website buyer guide", href: "/resources/website-buyer-guide" },
         { label: "Pricing", href: "/pricing" },
         { label: "FAQ", href: "/faq" },
         { label: "Support", href: "/support" },

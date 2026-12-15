@@ -3,12 +3,20 @@
  * JAYANT SYSTEMS — Privacy-Preserving Event Tracking
  */
 
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+import { getChoice, isPublicPath } from "./consent";
+
+const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+export const GA_MEASUREMENT_ID = id && /^G-[A-Z0-9]+$/.test(id) ? id : undefined;
+
+function permitted() {
+  return typeof window !== "undefined" && !!GA_MEASUREMENT_ID &&
+    getChoice() === "allow" && isPublicPath(window.location.pathname);
+}
 
 declare global {
   interface Window {
     gtag?: (
-      command: "config" | "event" | "js" | "set",
+      command: "config" | "event" | "js" | "set" | "consent",
       targetId: string | Date,
       config?: Record<string, unknown>
     ) => void;
@@ -20,13 +28,14 @@ declare global {
  * Safely tracks a page view in GA4
  */
 export function trackPageView(url: string, title?: string) {
-  if (typeof window === "undefined" || !window.gtag || !GA_MEASUREMENT_ID) return;
+  if (!permitted() || !window.gtag) return;
 
   // Sanitize URL to strip sensitive search query tokens
-  const cleanUrl = url.split("?")[0];
+  const cleanUrl = url.split(/[?#]/)[0];
+  if (!isPublicPath(cleanUrl) || cleanUrl !== window.location.pathname) return;
 
   window.gtag("event", "page_view", {
-    page_location: cleanUrl,
+    page_location: window.location.origin + cleanUrl,
     page_title: title || document.title,
     send_to: GA_MEASUREMENT_ID,
   });
@@ -68,11 +77,12 @@ function sanitizeParams(params?: Record<string, unknown>): Record<string, unknow
  * Generic sanitized event dispatcher
  */
 export function trackEvent(eventName: string, eventParams?: Record<string, unknown>) {
-  if (typeof window === "undefined" || !window.gtag || !GA_MEASUREMENT_ID) return;
+  if (!permitted() || !window.gtag) return;
 
   const sanitized = sanitizeParams(eventParams);
   window.gtag("event", eventName, {
     ...sanitized,
+    page_location: window.location.origin + window.location.pathname,
     send_to: GA_MEASUREMENT_ID,
   });
 }
@@ -116,7 +126,7 @@ export function trackPricingPlanSelect(planName: string, billingCycle: string) {
  * AI Engine Traffic Identification Helper
  */
 export function detectAndTrackAIRef() {
-  if (typeof window === "undefined" || !document.referrer) return;
+  if (!permitted() || !document.referrer) return;
 
   try {
     const refUrl = new URL(document.referrer);
@@ -138,4 +148,61 @@ export function detectAndTrackAIRef() {
   } catch {
     // Ignore invalid referrer URLs
   }
+}
+
+let previousPath: string | undefined;
+let initialized = false;
+
+// One manual page view per navigation. In the GA4 web stream, also disable
+// Enhanced Measurement > Page views > Page changes based on browser history.
+export function syncAnalytics() {
+  if (!GA_MEASUREMENT_ID) return;
+  const enabled = permitted();
+  Reflect.set(window, `ga-disable-${GA_MEASUREMENT_ID}`, !enabled);
+  if (!enabled) {
+    previousPath = undefined;
+    if (getChoice() === "decline") {
+      for (const name of ["_ga", "_ga_" + GA_MEASUREMENT_ID.slice(2)]) {
+        document.cookie = name + "=; Max-Age=0; Path=/";
+        document.cookie = name + "=; Max-Age=0; Path=/; Domain=" + window.location.hostname;
+      }
+    }
+    return;
+  }
+
+  const path = window.location.pathname;
+  if (path === previousPath) return;
+  if (!initialized) {
+    window.dataLayer ??= [];
+    window.gtag = function () {
+      // The Google tag expects the arguments object in the data layer.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
+    };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    window.gtag("js", new Date());
+    let referrer = "";
+    try {
+      referrer = new URL(document.referrer).origin;
+    } catch {
+      // A direct visit has no referring origin.
+    }
+    window.gtag("config", GA_MEASUREMENT_ID, {
+      send_page_view: false,
+      page_referrer: referrer,
+      page_location: window.location.origin + path,
+      cookie_domain: window.location.hostname,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    initialized = true;
+    detectAndTrackAIRef();
+  }
+  trackPageView(path);
+  previousPath = path;
 }
