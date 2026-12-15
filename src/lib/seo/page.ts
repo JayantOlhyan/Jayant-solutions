@@ -38,7 +38,7 @@ export function pageMeta({
     title: full,
     description,
     alternates: { canonical: path },
-    openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Jayant Systems — You run the business. We handle the digital." }], 
+    openGraph: { images: [{ url: "/opengraph-image?v=2", width: 1200, height: 630, alt: "Jayant Systems — You run the business. We handle the digital. Websites, software and AI automation." }], 
       title: ogTitle ?? full,
       description,
       url: path,
@@ -46,7 +46,7 @@ export function pageMeta({
       locale: "en_IN",
       type: "website",
     },
-    twitter: { images: ["/twitter-image"],  card: "summary_large_image", title: ogTitle ?? full, description },
+    twitter: { images: ["/twitter-image?v=2"],  card: "summary_large_image", title: ogTitle ?? full, description },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

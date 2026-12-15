@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: {
       canonical: url,
     },
-    openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Jayant Systems — You run the business. We handle the digital." }], 
+    openGraph: { images: [{ url: "/opengraph-image?v=2", width: 1200, height: 630, alt: "Jayant Systems — You run the business. We handle the digital. Websites, software and AI automation." }], 
       title,
       description,
       url,
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: post.frontmatter.publishedAt,
       authors: [post.frontmatter.author],
     },
-    twitter: { images: ["/twitter-image"], 
+    twitter: { images: ["/twitter-image?v=2"], 
       card: "summary_large_image",
       title,
       description,
