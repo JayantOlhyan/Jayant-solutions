@@ -41,7 +41,6 @@ const allPortfolioProjects: PortfolioProject[] = sharedCaseStudies.map((cs) => {
   } else if (id === "rakshatap" || ind.includes("mobile")) {
     cat = "Mobile Apps";
   } else if (
-    id === "weact" ||
     id === "khelclan" ||
     id === "yaperz" ||
     ind.includes("platform")

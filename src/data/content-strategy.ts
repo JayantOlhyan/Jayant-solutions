@@ -174,7 +174,7 @@ export const topicClusters: TopicCluster[] = [
       { title: "Building Modern High-Performance Web Applications", slug: "modern-web-development" },
     ],
     caseStudies: [
-      { name: "WeAct (Volunteer Platform & Dispatch Portal)", id: "weact" },
+      { name: "WeAct Global (B2B Field Verification Website)", id: "weact" },
     ],
     updateCadence: "Monthly review of Core Web Vitals & Next.js versions",
   },

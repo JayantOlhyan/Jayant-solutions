@@ -344,6 +344,8 @@ const workMeta: Omit<WorkItem, "name" | "image" | "href">[] = [
   { id: "truthlens", kind: "Own product · AI", line: "AI fact-checking for text and images with a Trust Score.", divisions: ["ai-automation"], industries: ["startups"] },
   { id: "thirtyminute", kind: "Own product", line: "Research an unfamiliar topic in 30 minutes, pitch it in 5.", divisions: ["custom-software"], industries: ["education", "creators"] },
   { id: "jayantdiaries", kind: "Own project", line: "Photos, journals and places turned into map-based journeys.", divisions: ["websites-ecommerce", "design-branding"], industries: ["creators"] },
+  { id: "gravitas", kind: "Own product · Data visualization", line: "Live 3D mission control for orbital debris, asteroids and space weather.", divisions: ["custom-software"], industries: ["startups"] },
+  { id: "rakshatap", kind: "Hackathon build · Team", line: "One-tap SOS and helplines with an on-device AI safety advisor.", divisions: ["ai-automation", "custom-software"], industries: ["startups"] },
   { id: "portfolio-v2", kind: "Personal brand site", line: "A responsive portfolio with a modern interface.", divisions: ["websites-ecommerce", "design-branding"], industries: ["creators"] },
 ];
 
