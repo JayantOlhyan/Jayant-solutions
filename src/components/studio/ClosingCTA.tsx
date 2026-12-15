@@ -18,7 +18,7 @@ export default function ClosingCTA() {
             Let&apos;s talk. Let&apos;s build.
             <span className="dot" aria-hidden="true"><ArrowUpRight className="size-5" /></span>
           </a>
-          <button type="button" data-open-contact className="btn-line !border-white/40 !text-[var(--paper)] hover:!bg-[var(--paper)] hover:!text-[var(--ink)]">More ways to reach us</button>
+          <button type="button" data-open-contact {...{ commandfor: "studio-contact", command: "show-modal" }} className="btn-line !border-white/40 !text-[var(--paper)] hover:!bg-[var(--paper)] hover:!text-[var(--ink)]">More ways to reach us</button>
         </div>
       </div>
     </section>

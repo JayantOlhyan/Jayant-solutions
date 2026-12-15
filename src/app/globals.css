@@ -755,6 +755,7 @@ html[data-reveal-ready] .v2-reveal[data-revealed="true"] {
 .studio .draw:hover, .studio .draw:focus-visible, .studio a:hover .draw { background-size: 100% 1.5px; }
 
 /* Header hide on scroll */
+html:has(#studio-contact[open]) { overflow: hidden; }
 .studio-header { transition: transform .45s var(--ease-expo); }
 .studio-header[data-hidden="true"] { transform: translateY(-110%); }
 
