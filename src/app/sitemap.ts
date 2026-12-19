@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/company/careers", "/company/founder", "/company/partners", "/company/testimonials",
     "/company/why-choose-us", "/contact/book-a-consultation", "/contact/request-a-quote",
     "/pricing/enterprise-plans", "/pricing/maintenance-plans", "/support",
-    "/support/report-a-bug", "/support/service-status", "/privacy", "/terms",
+    "/support/report-a-bug", "/support/service-status", "/privacy", "/terms", "/reflow", "/reflow/privacy", "/reflow/terms",
     "/refund-policy", "/pricing-policy", "/cookies", "/disclaimer",
     ...caseStudyEntries.map(({ id }) => `/work/${id}`),
     ...divisions.filter(divisionIsLive).map(({ slug }) => `/services/${slug}`),
